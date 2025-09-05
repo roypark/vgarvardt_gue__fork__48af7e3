@@ -29,6 +29,7 @@ func (l *zap) Info(msg string, fields ...adapter.Field) {
 
 // Error implements Logger.Debug for go.uber.org/zap logger
 func (l *zap) Error(msg string, fields ...adapter.Field) {
+	msg, fields = adapter.LogFields(msg, fields...)
 	l.l.Error(msg, l.zapFields(fields...)...)
 }
 

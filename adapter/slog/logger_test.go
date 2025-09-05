@@ -40,7 +40,7 @@ func TestNew(t *testing.T) {
 		{`"level":"DEBUG"`, `"msg":"debug-1"`, `"debug-key":"debug-val"`},
 		{`"level":"INFO"`, `"msg":"info-1"`, `"info-key":"info-val"`},
 		{`"level":"ERROR"`, `"msg":"error-1"`, `"error-key":"error-val"`},
-		{`"level":"ERROR"`, `"msg":"error-2"`, `"error":"something went wrong"`},
+		{`"level":"ERROR"`, `"msg":"error-2: something went wrong"`},
 		{`"level":"INFO"`, `"msg":"info-2"`, `"info-key-2":"info-val-2"`, `"nested-key":"nested-val"`},
 	} {
 		for _, sub := range contains {

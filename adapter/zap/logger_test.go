@@ -76,15 +76,9 @@ func TestNew(t *testing.T) {
 		}, {
 			Entry: zapcore.Entry{
 				Level:   zapcore.ErrorLevel,
-				Message: "error-2",
+				Message: "error-2: something went wrong",
 			},
-			Context: []zapcore.Field{
-				{
-					Key:       adapter.KeyError,
-					Type:      zapcore.ErrorType,
-					Interface: err,
-				},
-			},
+			Context: []zapcore.Field{},
 		}, {
 			Entry: zapcore.Entry{
 				Level:   zapcore.InfoLevel,

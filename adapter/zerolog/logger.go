@@ -29,6 +29,7 @@ func (l *zerolog) Info(msg string, fields ...adapter.Field) {
 
 // Error implements Logger.Debug for github.com/rs/zerolog logger
 func (l *zerolog) Error(msg string, fields ...adapter.Field) {
+	msg, fields = adapter.LogFields(msg, fields...)
 	l.l.Error().Fields(l.zerologFields(fields...)).Msg(msg)
 }
 

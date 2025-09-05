@@ -44,8 +44,7 @@ func TestNew(t *testing.T) {
 	assert.Contains(t, logLines[2], `"error-key":"error-val"`)
 
 	assert.Contains(t, logLines[3], `"level":"error"`)
-	assert.Contains(t, logLines[3], `"message":"error-2"`)
-	assert.Contains(t, logLines[3], `"error":"something went wrong"`)
+	assert.Contains(t, logLines[3], `"message":"error-2: something went wrong"`)
 
 	assert.Contains(t, logLines[4], `"level":"info"`)
 	assert.Contains(t, logLines[4], `"message":"info-2"`)

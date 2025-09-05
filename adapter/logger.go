@@ -46,6 +46,24 @@ func Err(err error) Field {
 	return F(KeyError, err)
 }
 
+// LogFields is a helper function that finds error in fields, formats message and returns message and fields without error
+func LogFields(msg string, fields ...Field) (string, []Field) {
+	for i, f := range fields {
+		if f.Key != KeyError {
+			continue
+		}
+
+		if err, ok := f.Value.(error); ok {
+			msg = fmt.Sprintf("%s: %v", msg, err)
+		}
+
+		fields = append(fields[:i], fields[i+1:]...)
+		break
+	}
+
+	return msg, fields
+}
+
 // Debug implements Logger.Debug for /dev/null logger
 func (l NoOpLogger) Debug(string, ...Field) {}
 
@@ -83,6 +101,7 @@ func (l *StdLogger) Info(msg string, fields ...Field) {
 
 // Error implements Logger.Debug for stdlib "log" logger
 func (l *StdLogger) Error(msg string, fields ...Field) {
+	msg, fields = LogFields(msg, fields...)
 	log.Printf("%s %s", msg, l.buildContext("error", fields...))
 }
 
